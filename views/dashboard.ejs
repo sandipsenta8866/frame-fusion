@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Frame Fusion</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+      .dashboard-container {
+        max-width: 900px;
+        margin: 100px auto 40px auto;
+        padding: 20px;
+      }
+      .profile-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+      .profile-card h2 {
+        color: #667eea;
+        margin-bottom: 20px;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+        color: #333;
+      }
+      .form-group input {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 1em;
+      }
+      .form-group input:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+      .message {
+        padding: 10px 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        display: none;
+      }
+      .message.success {
+        background: #c6f6d5;
+        color: #22543d;
+      }
+      .message.error {
+        background: #fed7d7;
+        color: #742a2a;
+      }
+      #editCampaignModal[style*="display: flex"] {
+        display: flex !important;
+      }
+      .modal-open #editCampaignModal {
+        display: flex !important;
+      }
+    </style>
+  </head>
+  <body>
+    <%- include('partials/header') %>
+
+    <div class="dashboard-container">
+      <div class="profile-card">
+        <h2>My Profile</h2>
+        <div id="message" class="message"></div>
+
+        <form id="profileForm">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" disabled />
+          </div>
+
+          <div class="form-group">
+            <label for="displayName">Display Name</label>
+            <input type="text" id="displayName" required />
+          </div>
+
+          <div class="form-group">
+            <label for="username">Username (optional)</label>
+            <input
+              type="text"
+              id="username"
+              placeholder="Choose a unique username"
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+      </div>
+
+      <div class="profile-card">
+        <h2>My Campaigns</h2>
+        <div id="campaignMessage" class="message"></div>
+
+        <!-- Create Campaign Form -->
+        <form id="createCampaignForm" enctype="multipart/form-data">
+          <h3 style="color: #667eea; margin-bottom: 15px">
+            Create New Campaign
+          </h3>
+
+          <div class="form-group">
+            <label for="campaignTitle">Campaign Title *</label>
+            <input type="text" id="campaignTitle" name="title" required />
+          </div>
+
+          <div class="form-group">
+            <label for="campaignDescription">Description</label>
+            <textarea
+              id="campaignDescription"
+              name="description"
+              rows="3"
+              style="
+                width: 100%;
+                padding: 10px;
+                border: 2px solid #e2e8f0;
+                border-radius: 8px;
+                font-size: 1em;
+                font-family: inherit;
+                resize: vertical;
+              "
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="frameImage">Frame Image (PNG/JPG, max 5MB) *</label>
+            <input
+              type="file"
+              id="frameImage"
+              name="frameImage"
+              accept="image/png,image/jpeg,image/jpg"
+              required
+              style="
+                border: 2px solid #e2e8f0;
+                padding: 5px;
+                border-radius: 8px;
+              "
+            />
+            <div id="imagePreview" style="margin-top: 10px; display: none">
+              <img
+                id="previewImg"
+                src=""
+                alt="Preview"
+                style="
+                  max-width: 200px;
+                  border-radius: 8px;
+                  border: 2px solid #e2e8f0;
+                "
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Create Campaign</button>
+        </form>
+
+        <hr
+          style="margin: 30px 0; border: none; border-top: 2px solid #e2e8f0"
+        />
+
+        <!-- Campaign List -->
+        <h3 style="color: #667eea; margin-bottom: 15px">My Campaigns</h3>
+        <div id="campaignList">
+          <p style="color: #999; text-align: center">Loading campaigns...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Campaign Modal -->
+    <div
+      id="editCampaignModal"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div
+        style="
+          background: white;
+          border-radius: 15px;
+          padding: 30px;
+          max-width: 500px;
+          width: 90%;
+          max-height: 90vh;
+          overflow-y: auto;
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        "
+      >
+        <h2 style="color: #667eea; margin-bottom: 20px; margin-top: 0">
+          Edit Campaign
+        </h2>
+        <form id="editCampaignForm" enctype="multipart/form-data">
+          <input type="hidden" id="editCampaignId" />
+
+          <div class="form-group">
+            <label for="editCampaignTitle">Campaign Title</label>
+            <input type="text" id="editCampaignTitle" name="title" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editCampaignDescription">Description</label>
+            <textarea
+              id="editCampaignDescription"
+              name="description"
+              rows="3"
+              style="
+                width: 100%;
+                padding: 10px;
+                border: 2px solid #e2e8f0;
+                border-radius: 8px;
+                font-size: 1em;
+                font-family: inherit;
+                resize: vertical;
+                box-sizing: border-box;
+              "
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="editFrameImage"
+              >Frame Image (PNG/JPG, max 5MB) - Optional</label
+            >
+            <input
+              type="file"
+              id="editFrameImage"
+              name="frameImage"
+              accept="image/png,image/jpeg,image/jpg"
+              style="
+                border: 2px solid #e2e8f0;
+                padding: 5px;
+                border-radius: 8px;
+              "
+            />
+            <div id="editImagePreview" style="margin-top: 10px; display: none">
+              <p style="margin: 0 0 10px 0; color: #666; font-size: 0.9em">
+                Current Image Preview:
+              </p>
+              <img
+                id="editPreviewImg"
+                src=""
+                alt="Preview"
+                style="
+                  max-width: 200px;
+                  border-radius: 8px;
+                  border: 2px solid #e2e8f0;
+                "
+              />
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px">
+            <button type="submit" class="btn btn-primary" style="flex: 1">
+              Save Changes
+            </button>
+            <button
+              type="button"
+              onclick="closeEditModal()"
+              class="btn btn-secondary"
+              style="
+                flex: 1;
+                background: #ccc;
+                color: #333;
+                border: none;
+                cursor: pointer;
+              "
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/dashboard.js"></script>
+  </body>
+</html>

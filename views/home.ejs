@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frame Fusion - Create Beautiful Photo Frames</title>
+    <meta
+      name="description"
+      content="Create and share beautiful photo frames with Frame Fusion. Upload your photo, add frames, and download instantly."
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+      .campaign-list {
+        margin-top: 30px;
+        text-align: center;
+      }
+      .campaign-list h2 {
+        color: #667eea;
+        margin-bottom: 20px;
+      }
+      .campaign-list p {
+        color: #666;
+        font-size: 1.1em;
+      }
+    </style>
+  </head>
+  <body>
+    <%- include('partials/header') %>
+
+    <main class="container">
+      <header class="header">
+        <h1>Frame Fusion</h1>
+        <p>Create Beautiful Photo Frames</p>
+      </header>
+
+      <div class="campaign-list">
+        <h2>Welcome to Frame Fusion!</h2>
+        <p>Database is ready. Campaigns will be listed here once created.</p>
+        <p style="margin-top: 15px; font-size: 0.95em; color: #999">
+          Phase 2: Dynamic Content & SEO - Complete ✓
+        </p>
+      </div>
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>

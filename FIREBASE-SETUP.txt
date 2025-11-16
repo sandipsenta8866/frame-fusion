@@ -1,0 +1,60 @@
+FIREBASE SETUP INSTRUCTIONS
+===========================
+
+To complete Phase 3 authentication setup, you need to provide two Firebase credentials:
+
+1. CLIENT-SIDE CONFIG (for web browser)
+   File: /Users/sandipsenta/twibbon-code/frame-fusion/public/js/auth.js
+   
+   Replace lines 4-10 with your Firebase config object that looks like this:
+   
+   const firebaseConfig = {
+     apiKey: "YOUR_ACTUAL_API_KEY",
+     authDomain: "your-project.firebaseapp.com",
+     projectId: "your-project-id",
+     storageBucket: "your-project.appspot.com",
+     messagingSenderId: "123456789",
+     appId: "1:123456789:web:abcdef123456"
+   };
+
+2. SERVER-SIDE SERVICE ACCOUNT (for Node.js backend)
+   File: /Users/sandipsenta/twibbon-code/frame-fusion/firebase-service-account.json
+   
+   Create this file and paste your Firebase service account JSON content.
+   It should look similar to this structure:
+   
+   {
+     "type": "service_account",
+     "project_id": "your-project-id",
+     "private_key_id": "...",
+     "private_key": "-----BEGIN PRIVATE KEY-----\n...",
+     "client_email": "firebase-adminsdk-xxxxx@your-project.iam.gserviceaccount.com",
+     "client_id": "...",
+     "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+     "token_uri": "https://oauth2.googleapis.com/token",
+     ...
+   }
+
+WHERE TO GET THESE:
+
+Client Config:
+- Go to Firebase Console > Project Settings > General
+- Scroll down to "Your apps" section
+- Copy the firebaseConfig object
+
+Service Account:
+- Go to Firebase Console > Project Settings > Service Accounts
+- Click "Generate New Private Key"
+- Download the JSON file and save it as firebase-service-account.json
+
+AFTER ADDING CREDENTIALS:
+
+The server will need to be restarted to pick up the new service account file.
+
+PLEASE PROVIDE ME WITH:
+1. Your Firebase config object (the client-side config)
+
+I will update the auth.js file for you with your config.
+For the service account JSON, you can either:
+- Create the file yourself at the path above, OR
+- Share it with me and I'll create the file for you
